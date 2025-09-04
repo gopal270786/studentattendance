@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Attendance</title>
+</head>
+<body>
+  <h2>Mark Attendance</h2>
+  <input id="enrollNo" placeholder="Enroll No" />
+  <input id="studentName" placeholder="Name" />
+  <input id="subject" placeholder="Subject" />
+  <button onclick="markAttendance()">Submit</button>
+  <p id="msg"></p>
+
+  <script>
+ const urlParams = new URLSearchParams(window.location.search);
+const token = urlParams.get("token");
+const subject = urlParams.get("subject");
+    const WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyC2AMwTzy5njJ09MMPruvqR4AEP8au5XBWj7dMxi-qbonGJgl06ncX0N9od0IvI39iSQ/exec";
+
+    async function markAttendance() {
+      const enrollNo = document.getElementById("enrollNo").value;
+      const studentName = document.getElementById("studentName").value;
+
+      const res = await fetch(`${WEBAPP_URL}?action=verify&enrollNo=${enrollNo}&studentName=${studentName}&subject=${subject}&token=${token}`);
+      const text = await res.text();
+      document.getElementById("msg").innerText = text;
+    }
+  </script>
+</body>
+</html>

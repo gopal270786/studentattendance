@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Teacher Dashboard</title>
+</head>
+<body>
+  <h2>Start Attendance Session</h2>
+  <input id="subject" placeholder="Subject Name" />
+  <button onclick="startSession()">Start</button>
+  <div id="qr"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+  <script>
+    const WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyC2AMwTzy5njJ09MMPruvqR4AEP8au5XBWj7dMxi-qbonGJgl06ncX0N9od0IvI39iSQ/exec";
+
+    async function startSession() {
+      const subject = document.getElementById("subject").value;
+      const res = await fetch(`${WEBAPP_URL}?action=startSession&subject=${subject}`);
+      const data = await res.json();
+   const qr = new QRious({
+  element: document.createElement("canvas"),
+  value: `student.html?token=${data.token}&subject=${data.subject}`, // FIXED
+  size: 200
+});
+
+      document.getElementById("qr").innerHTML = "";
+      document.getElementById("qr").appendChild(qr.element);
+    }
+  </script>
+</body>
+</html>
